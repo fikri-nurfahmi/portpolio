@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fikri — Web Developer</title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+  --bg:#0b0f19;
+  --card:rgba(255,255,255,.06);
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --accent:#3b82f6;
+  --glass:blur(18px);
+}
+body.light{
+  --bg:#ffffff;
+  --card:#f9fafb;
+  --text:#1f2937;
+  --muted:#6b7280;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+
+/* ================= NAVBAR ================= */
+nav{
+  position:fixed;top:0;width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:var(--glass);
+  z-index:1000;
+}
+body.light nav{background:rgba(255,255,255,.9)}
+
+.nav-links a{margin-left:22px;font-weight:500}
+.menu-btn{display:none;font-size:24px;cursor:pointer}
+.theme-toggle{cursor:pointer;font-size:20px;margin-left:14px}
+
+/* ================= SIDEBAR (MOBILE) ================= */
+.sidebar{
+  position:fixed;
+  inset:0 0 0 auto;
+  width:260px;
+  background:rgba(10,15,30,.95);
+  backdrop-filter:var(--glass);
+  transform:translateX(100%);
+  transition:.4s;
+  padding:40px 20px;
+  z-index:2000;
+}
+body.light .sidebar{background:rgba(255,255,255,.95)}
+.sidebar.active{transform:none}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+}
+.sidebar a:hover{background:rgba(255,255,255,.1)}
+
+/* ================= RESPONSIVE NAV ================= */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+}
+
+/* ================= LAYOUT ================= */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:120px 20px;
+}
+section{margin-bottom:120px}
+
+/* ================= HERO ================= */
+.hero h1{font-size:3rem}
+.hero span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:520px;margin-top:10px}
+
+/* ================= BUTTON ================= */
+.btn{
+  display:inline-block;
+  margin-top:24px;
+  padding:14px 28px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#3b82f6,#06b6d4);
+  font-weight:600;
+  color:#000;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-4px)}
+
+/* ================= CARD ================= */
+.card{
+  background:var(--card);
+  backdrop-filter:var(--glass);
+  border-radius:22px;
+  padding:30px;
+}
+
+/* ================= PROJECT ================= */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+.project-card{
+  background:var(--card);
+  backdrop-filter:var(--glass);
+  border-radius:22px;
+  padding:30px;
+  text-align:center;
+  transition:.3s;
+  animation: float 3s ease-in-out infinite;
+}
+body.light .project-card{background:var(--light-card);}
+.project-card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px var(--accent);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ================= SKILLS ================= */
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.skill-bar{
+  height:8px;background:#374151;
+  border-radius:6px;margin-top:10px;overflow:hidden
+}
+.skill-bar div{
+  height:100%;
+  background:linear-gradient(90deg,#3b82f6,#06b6d4)
+}
+
+/* ================= REVIEW ================= */
+.review input,textarea{
+  width:100%;margin-top:10px;padding:14px;
+  border-radius:12px;border:none;
+}
+.stars span{font-size:24px;cursor:pointer;color:#64748b}
+.stars span.active{color:gold}
+.review-item{
+  border-bottom:1px solid #334155;
+  padding:10px 0;
+}
+
+/* ================= PRICING ================= */
+.pricing{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+.price-card{
+  background:var(--card);
+  border-radius:22px;
+  padding:30px;
+  text-align:center;
+}
+.price{font-size:2rem;color:var(--accent)}
+
+/* ================= CHART ================= */
+.chart-box{
+  width:100%;
+  max-width:700px;
+  margin:40px auto;
+  padding:20px;
+  background:var(--card);
+  border-radius:20px;
+  height:320px;
+}
+.chart-box canvas{
+  width:100%!important;
+  height:100%!important;
+}
+
+/* ================= WHATSAPP ================= */
+.whatsapp{
+  position:fixed;bottom:20px;right:20px;
+  width:60px;height:60px;border-radius:50%;
+  background:#25d366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;z-index:1000
+}
+
+/* ================= CURSOR ================= */
+canvas#cursor{
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:3000;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;padding:20px;
+  background:var(--card)
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <strong>Fikri.dev</strong>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+  </div>
+  <div>
+    <span class="theme-toggle" onclick="toggleTheme()">🌙</span>
+    <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+  </div>
+</nav>
+
+<div class="sidebar" id="sidebar">
+  <a onclick="toggleSidebar()" href="#projects">Projects</a>
+  <a onclick="toggleSidebar()" href="#skills">Skills</a>
+  <a onclick="toggleSidebar()" href="#pricing">Pricing</a>
+  <a onclick="toggleSidebar()" href="#reviews">Reviews</a>
+</div>
+
+<div class="container">
+
+<section class="hero">
+  <h1>Hallo.. <br>I'am Fikri <span>Web Developer</span></h1>
+  <p>Membangun website modern, cepat, dan profesional.</p>
+  <a class="btn" href="https://wa.me/6285795496557">Hire Me</a>
+</section>
+
+<section id="projects">
+  <h2>Daftar Projects yang sudah dibuat </h2>
+  <div class="projects">
+      <a href="https://bit.ly/cvnusamudakarya" target="_blank" class="project-card">CV Nusa Muda karya</a>
+      <a href="https://bit.ly/uptdppakabtasik" target="_blank" class="project-card">UPTD PPA Dinas Sosial PPKB P3A Kab Tasik</a>
+      <a href="https://bit.ly/aridproject" target="_blank" class="project-card">AP PRDCTN</a>
+      <a href="https://s.id/rtkapparel" target="_blank" class="project-card">RTK Apparel</a>
+      <a href="https://kalkulatorstatistik.netlify.app" target="_blank" class="project-card">Kalkulator Statistik</a>
+      <a href="https://kalkulasigaji.netlify.app" target="_blank" class="project-card">Kalkulasi Gaji</a>
+      <a href="https://financefik.netlify.app" target="_blank" class="project-card">Finance Web</a>
+      <a href="https://timerfikri.netlify.app" target="_blank" class="project-card">Pomodoro</a>
+      <a href="https://bit.ly/fickryy" target="_blank" class="project-card">Portfolio</a>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div>HTML<div class="skill-bar"><div style="width:95%"></div></div></div>
+    <div>CSS<div class="skill-bar"><div style="width:90%"></div></div></div>
+    <div>Bootstrap<div class="skill-bar"><div style="width:90%"></div></div></div>
+    <div>CodeIgniter<div class="skill-bar"><div style="width:90%"></div></div></div>
+    <div>Tailwind CSS<div class="skill-bar"><div style="width:80%"></div></div></div>
+    <div>React<div class="skill-bar"><div style="width:80%"></div></div></div>
+    <div>PHP<div class="skill-bar"><div style="width:85%"></div></div></div>
+    <div>SQL<div class="skill-bar"><div style="width:70%"></div></div></div>
+    <div>Node JS<div class="skill-bar"><div style="width:80%"></div></div></div>
+    <div>JavaScript<div class="skill-bar"><div style="width:85%"></div></div></div>
+    <div>Google Sites<div class="skill-bar"><div style="width:99%"></div></div></div>
+    <div>Google Form<div class="skill-bar"><div style="width:99%"></div></div></div>
+    <div>Google Sheet<div class="skill-bar"><div style="width:99%"></div></div></div>
+    <div>Canva<div class="skill-bar"><div style="width:99%"></div></div></div>
+    <div>Corel Draw<div class="skill-bar"><div style="width:84%"></div></div></div>
+    <div>Microsoft Office<div class="skill-bar"><div style="width:84%"></div></div></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <div class="pricing">
+    <div class="price-card">
+      <h3>UI/UX Web Development</h3>
+      <p class="price">Rp 1.500.000</p>
+      <a class="btn" href="https://wa.me/6285795496557?text=Halo,%20saya%20ingin%20order%20Web%20UI/UX ">Order Now</a>
+    </div>
+    <div class="price-card">
+      <h3>Full Stact Web Development</h3>
+      <p class="price">Rp 5.000.000</p>
+      <a class="btn" href="https://wa.me/6285795496557?text=Halo,%20saya%20ingin%20order%20Web%20Website">Order Now</a>
+    </div>
+    <div class="price-card">
+      <h3>Maintenance</h3>
+      <p class="price">Rp 500.000</p>
+      <a class="btn" href="https://wa.me/6285795496557?text=Halo,%20saya%20ingin%20order%20Maintenance">Order Now</a>
+    </div>
+    <div class="price-card">
+      <h3>Web Sederhana</h3>
+      <p class="price">Rp 1.700.000</p>
+      <a class="btn" href="https://wa.me/6285795496557?text=Halo,%20saya%20ingin%20order%20WebSederhana">Order Now</a>
+    </div>
+    <div class="price-card">
+      <h3>PROMO Jasa Web Untuk Tugas Mahasiswa</h3>
+      <p class="price">Rp 300.000</p>
+      <a class="btn" href="https://wa.me/6285795496557?text=Halo,%20saya%20ingin%20order%20WebPromomahasiswa">Order Now</a>
+    </div>
+    <div class="price-card">
+      <h3>Desain</h3>
+      <p class="price">Rp 15.000/pcs</p>
+      <a class="btn" href="https://wa.me/6285795496557?text=Halo,%20saya%20ingin%20order%20WebPromomahasiswa">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>Reviews</h2>
+  <div class="card review">
+    <input id="rName" placeholder="Nama">
+    <div class="stars">
+      <span onclick="rate(1)">★</span><span onclick="rate(2)">★</span>
+      <span onclick="rate(3)">★</span><span onclick="rate(4)">★</span>
+      <span onclick="rate(5)">★</span>
+    </div>
+    <textarea id="rText" placeholder="Komentar"></textarea>
+    <a class="btn" onclick="sendReview()">Kirim</a>
+  </div>
+
+  <div class="chart-box">
+    <canvas id="reviewChart"></canvas>
+  </div>
+
+  <div id="reviewList"></div>
+</section>
+
+<section>
+  <h2>Visitor Stats</h2>
+  <div class="chart-box">
+    <canvas id="visitorChart"></canvas>
+  </div>
+</section>
+
+</div>
+
+<footer>&copy; Fikri Nurfahmi</footer>
+
+<a class="whatsapp" href="https://wa.me/6285795496557">💬</a>
+<canvas id="cursor"></canvas>
+
+<script>
+/* NAV */
+function toggleSidebar(){
+  sidebar.classList.toggle('active');
+}
+function toggleTheme(){
+  document.body.classList.toggle('light');
+}
+
+/* REVIEW (LOCAL STORAGE) */
+let rating=0;
+function rate(n){
+  rating=n;
+  document.querySelectorAll('.stars span')
+    .forEach((s,i)=>s.classList.toggle('active',i<n));
+}
+function sendReview(){
+  const data=JSON.parse(localStorage.getItem('reviews')||'[]');
+  data.push({name:rName.value,rating,comment:rText.value,time:Date.now()});
+  localStorage.setItem('reviews',JSON.stringify(data));
+  rName.value=rText.value='';rating=0;
+  loadReviews();
+}
+function loadReviews(){
+  const data=JSON.parse(localStorage.getItem('reviews')||'[]');
+  reviewList.innerHTML='';
+  data.forEach(r=>{
+    reviewList.innerHTML+=`
+      <div class="review-item">
+        <b>${r.name}</b><br>
+        ${'★'.repeat(r.rating)}<br>
+        ${r.comment}
+      </div>`;
+  });
+  updateReviewChart(data);
+}
+
+/* REVIEW CHART */
+let rChart;
+function updateReviewChart(data){
+  const labels=data.map(d=>new Date(d.time).toLocaleDateString('id-ID',{day:'2-digit',month:'short'}));
+  const values=data.map(d=>d.rating);
+  if(rChart) rChart.destroy();
+  rChart=new Chart(reviewChart,{
+    type:'line',
+    data:{labels,datasets:[{
+      label:'Rating Client',
+      data:values,
+      tension:.4,
+      fill:true,
+      borderColor:'#3b82f6',
+      backgroundColor:'rgba(59,130,246,.15)'
+    }]},
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      scales:{
+        y:{beginAtZero:true,stepSize:1}
+      }
+    }
+  });
+}
+
+/* VISITOR */
+const today=new Date().toLocaleDateString();
+const visits=JSON.parse(localStorage.getItem('visits')||'{}');
+visits[today]=(visits[today]||0)+1;
+localStorage.setItem('visits',JSON.stringify(visits));
+new Chart(visitorChart,{
+  type:'bar',
+  data:{labels:Object.keys(visits),datasets:[{data:Object.values(visits),label:'Visitors'}]},
+  options:{responsive:true,maintainAspectRatio:false}
+});
+
+/* CURSOR DOT */
+const c=document.getElementById('cursor'),ctx=c.getContext('2d');
+c.width=innerWidth;c.height=innerHeight;
+let dots=[];
+addEventListener('mousemove',e=>{
+  for(let i=0;i<6;i++)dots.push({x:e.x,y:e.y,a:1});
+});
+(function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  dots.forEach((d,i)=>{
+    d.a-=.02;
+    ctx.fillStyle=`rgba(59,130,246,${d.a})`;
+    ctx.beginPath();ctx.arc(d.x,d.y,2,0,Math.PI*2);ctx.fill();
+    if(d.a<=0)dots.splice(i,1);
+  });
+  requestAnimationFrame(draw);
+})();
+
+loadReviews();
+</script>
+
+</body>
+</html>
